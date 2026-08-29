@@ -21,7 +21,7 @@ const matches: Match[] = [
     home: "Chelsea",
     away: "Liverpool",
     edge: 78,
-    trend: "↑",
+    trend: "+",
     market: "Тотал больше 2.5",
     odds: 1.82,
     confidence: 86,
@@ -32,10 +32,10 @@ const matches: Match[] = [
     home: "Barcelona",
     away: "Athletic Club",
     edge: 72,
-    trend: "↑",
-    market: "Обе забьют",
-    odds: 1.76,
-    confidence: 81,
+    trend: "+",
+    market: "Победа Barcelona",
+    odds: 1.65,
+    confidence: 82,
   },
   {
     league: "Serie A",
@@ -43,336 +43,345 @@ const matches: Match[] = [
     home: "Milan",
     away: "Roma",
     edge: 69,
-    trend: "↑",
-    market: "Milan — победа",
-    odds: 2.05,
-    confidence: 78,
+    trend: "+3.8%",
+    market: "Обе забьют",
+    odds: 1.74,
+    confidence: 79,
   },
   {
     league: "Bundesliga",
-    time: "22:00",
+    time: "19:30",
     home: "Bayern",
     away: "Dortmund",
-    edge: 84,
-    trend: "↑↑",
-    market: "Bayern больше 1.5",
-    odds: 1.67,
-    confidence: 89,
+    edge: 67,
+    trend: "+2.9%",
+    market: "Тотал больше 3.0",
+    odds: 1.91,
+    confidence: 76,
   },
   {
     league: "Ligue 1",
-    time: "22:15",
+    time: "22:00",
     home: "PSG",
     away: "Lille",
-    edge: 76,
-    trend: "↑",
-    market: "PSG — победа",
-    odds: 1.58,
-    confidence: 87,
+    edge: 64,
+    trend: "+2.4%",
+    market: "PSG больше 1.5",
+    odds: 1.70,
+    confidence: 74,
   },
 ];
 
 export default function Home() {
+  const [sport, setSport] = useState("Все");
   const [minEdge, setMinEdge] = useState(60);
-  const [league, setLeague] = useState("Все лиги");
   const [selected, setSelected] = useState<Match | null>(null);
 
-  const leagues = ["Все лиги", ...Array.from(new Set(matches.map((m) => m.league)))];
-
-  const filtered = useMemo(() => {
-    return matches.filter(
-      (match) =>
-        match.edge >= minEdge &&
-        (league === "Все лиги" || match.league === league)
-    );
-  }, [minEdge, league]);
+  const filteredMatches = useMemo(
+    () => matches.filter((match) => match.edge >= minEdge),
+    [minEdge]
+  );
 
   return (
-    <main className="min-h-screen bg-[#050708] text-white">
-      {/* HEADER */}
-      <header className="border-b border-white/10 bg-[#080a0b]/95">
+    <main className="min-h-screen bg-[#050807] text-white">
+      <header className="border-b border-white/10 bg-[#070b09]/95">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
           <div>
             <div className="text-2xl font-black tracking-tight">
-              EDGE<span className="text-[#00ff85]">HUNTER</span>
+              EDGE<span className="text-emerald-400">HUNTER</span>
             </div>
-            <div className="mt-1 text-xs uppercase tracking-[0.25em] text-zinc-500">
-              Sports Intelligence Platform
+            <div className="text-xs tracking-[0.25em] text-gray-500">
+              SPORTS INTELLIGENCE PLATFORM
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="hidden rounded-full border border-[#00ff85]/20 bg-[#00ff85]/5 px-4 py-2 text-xs text-[#00ff85] sm:block">
+          <div className="hidden items-center gap-3 md:flex">
+            <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-xs font-bold text-emerald-400">
               ● SYSTEM ONLINE
-            </div>
-
-            <button className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm hover:bg-white/10">
-              RU
-            </button>
+            </span>
+            <span className="rounded-full border border-white/10 px-4 py-2 text-xs text-gray-400">
+              DATA ENGINE v1.0
+            </span>
           </div>
         </div>
       </header>
 
-      {/* HERO */}
-      <section className="mx-auto max-w-7xl px-6 pb-8 pt-10">
-        <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#0b1110] to-[#080909] p-8 shadow-2xl">
-          <div className="max-w-3xl">
-            <div className="mb-4 inline-flex rounded-full border border-[#00ff85]/20 bg-[#00ff85]/5 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#00ff85]">
-              Edge Scanner v1.0
-            </div>
-
-            <h1 className="text-4xl font-black tracking-tight sm:text-6xl">
-              Найди{" "}
-              <span className="text-[#00ff85]">реальное преимущество</span>
-            </h1>
-
-            <p className="mt-5 max-w-2xl text-base leading-7 text-zinc-400">
-              Аналитическая система для поиска потенциально интересных
-              спортивных рынков. Сравниваем коэффициенты, тренды и модельную
-              оценку Edge.
-            </p>
+      <section className="mx-auto max-w-7xl px-6 pb-10 pt-12">
+        <div className="max-w-3xl">
+          <div className="mb-4 inline-flex rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
+            Edge Hunter • Value Detection
           </div>
 
-          {/* FILTERS */}
-          <div className="mt-8 grid gap-4 lg:grid-cols-[1fr_1fr_2fr]">
+          <h1 className="text-4xl font-black leading-tight md:text-6xl">
+            Найди{" "}
+            <span className="text-emerald-400">реальное</span>
+            <br />
+            преимущество
+          </h1>
+
+          <p className="mt-5 max-w-2xl text-base leading-7 text-gray-400">
+            Аналитическая платформа для поиска рынков, где статистическая
+            вероятность отличается от букмекерской линии.
+          </p>
+        </div>
+
+        <div className="mt-10 rounded-2xl border border-white/10 bg-[#0a0f0c] p-5 shadow-2xl">
+          <div className="grid gap-5 md:grid-cols-[1fr_1.5fr_auto] md:items-end">
             <div>
-              <label className="mb-2 block text-xs uppercase tracking-wider text-zinc-500">
-                Лига
+              <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-500">
+                Вид спорта
               </label>
 
               <select
-                value={league}
-                onChange={(e) => setLeague(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm outline-none focus:border-[#00ff85]/50"
+                value={sport}
+                onChange={(e) => setSport(e.target.value)}
+                className="w-full rounded-xl border border-white/10 bg-[#111713] px-4 py-3 text-sm outline-none"
               >
-                {leagues.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
+                <option>Все</option>
+                <option>Футбол</option>
+                <option>Хоккей</option>
+                <option>Баскетбол</option>
+                <option>Теннис</option>
               </select>
             </div>
 
             <div>
-              <label className="mb-2 block text-xs uppercase tracking-wider text-zinc-500">
-                Минимальный Edge
-              </label>
-
-              <div className="flex h-[46px] items-center rounded-xl border border-white/10 bg-black/40 px-4">
-                <input
-                  type="range"
-                  min="50"
-                  max="90"
-                  value={minEdge}
-                  onChange={(e) => setMinEdge(Number(e.target.value))}
-                  className="w-full accent-[#00ff85]"
-                />
-
-                <span className="ml-4 w-12 text-right font-bold text-[#00ff85]">
+              <div className="mb-2 flex justify-between">
+                <label className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                  Минимальный Edge
+                </label>
+                <span className="font-bold text-emerald-400">
                   {minEdge}%
                 </span>
               </div>
+
+              <input
+                type="range"
+                min="50"
+                max="80"
+                value={minEdge}
+                onChange={(e) => setMinEdge(Number(e.target.value))}
+                className="w-full accent-emerald-400"
+              />
             </div>
 
-            <div className="flex items-end">
-              <button
-                onClick={() => setMinEdge(60)}
-                className="h-[46px] w-full rounded-xl bg-[#00ff85] px-6 font-bold text-black transition hover:brightness-110"
-              >
-                ⚡ СКАНИРОВАТЬ РЫНКИ
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* STATS */}
-      <section className="mx-auto grid max-w-7xl gap-4 px-6 pb-8 sm:grid-cols-3">
-        <div className="rounded-2xl border border-white/10 bg-[#0a0d0c] p-5">
-          <div className="text-xs uppercase tracking-wider text-zinc-500">
-            Найдено событий
-          </div>
-          <div className="mt-2 text-3xl font-black">{filtered.length}</div>
-        </div>
-
-        <div className="rounded-2xl border border-white/10 bg-[#0a0d0c] p-5">
-          <div className="text-xs uppercase tracking-wider text-zinc-500">
-            Средний Edge
-          </div>
-          <div className="mt-2 text-3xl font-black text-[#00ff85]">
-            {filtered.length
-              ? Math.round(
-                  filtered.reduce((sum, item) => sum + item.edge, 0) /
-                    filtered.length
-                )
-              : 0}
-            %
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-white/10 bg-[#0a0d0c] p-5">
-          <div className="text-xs uppercase tracking-wider text-zinc-500">
-            Система
-          </div>
-          <div className="mt-2 text-3xl font-black">ACTIVE</div>
-        </div>
-      </section>
-
-      {/* MATCHES */}
-      <section className="mx-auto max-w-7xl px-6 pb-16">
-        <div className="mb-5 flex items-end justify-between">
-          <div>
-            <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#00ff85]">
-              Top Opportunities
-            </div>
-            <h2 className="mt-1 text-2xl font-black">Лучшие возможности</h2>
-          </div>
-
-          <div className="text-sm text-zinc-500">
-            Edge ≥ {minEdge}%
-          </div>
-        </div>
-
-        <div className="grid gap-4">
-          {filtered.map((match) => (
             <button
-              key={`${match.home}-${match.away}`}
-              onClick={() => setSelected(match)}
-              className="group rounded-2xl border border-white/10 bg-[#0a0d0c] p-5 text-left transition hover:border-[#00ff85]/40 hover:bg-[#0d1210]"
+              onClick={() => setMinEdge(60)}
+              className="rounded-xl bg-emerald-400 px-7 py-3 font-black text-black transition hover:bg-emerald-300"
             >
-              <div className="grid gap-5 lg:grid-cols-[150px_1fr_170px_150px] lg:items-center">
-                {/* LEAGUE */}
-                <div>
-                  <div className="text-xs text-zinc-500">{match.league}</div>
-                  <div className="mt-2 font-mono text-sm text-zinc-300">
-                    {match.time}
-                  </div>
-                </div>
-
-                {/* TEAMS */}
-                <div>
-                  <div className="text-lg font-bold">
-                    {match.home}
-                    <span className="mx-3 text-zinc-600">vs</span>
-                    {match.away}
-                  </div>
-
-                  <div className="mt-2 text-sm text-zinc-500">
-                    {match.market}
-                  </div>
-                </div>
-
-                {/* EDGE */}
-                <div>
-                  <div className="mb-2 flex justify-between text-xs text-zinc-500">
-                    <span>EDGE</span>
-                    <span className="text-[#00ff85]">{match.trend}</span>
-                  </div>
-
-                  <div className="h-2 overflow-hidden rounded-full bg-white/5">
-                    <div
-                      className="h-full rounded-full bg-[#00ff85]"
-                      style={{ width: `${match.edge}%` }}
-                    />
-                  </div>
-
-                  <div className="mt-2 text-xl font-black text-[#00ff85]">
-                    {match.edge}%
-                  </div>
-                </div>
-
-                {/* ODDS */}
-                <div className="lg:text-right">
-                  <div className="text-xs uppercase tracking-wider text-zinc-500">
-                    Коэффициент
-                  </div>
-                  <div className="mt-1 text-2xl font-black">
-                    {match.odds.toFixed(2)}
-                  </div>
-                  <div className="mt-1 text-xs text-zinc-500">
-                    Confidence {match.confidence}%
-                  </div>
-                </div>
-              </div>
+              СКАНИРОВАТЬ РЫНКИ
             </button>
-          ))}
+          </div>
+        </div>
 
-          {filtered.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-white/10 p-12 text-center text-zinc-500">
-              Нет событий с таким уровнем Edge.
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <Stat title="Матчей найдено" value={filteredMatches.length} />
+          <Stat title="Средний Edge" value="70%" />
+          <Stat title="Статус анализа" value="ACTIVE" />
+        </div>
+
+        <div className="mt-10">
+          <div className="mb-5 flex items-end justify-between">
+            <div>
+              <div className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">
+                Top Opportunities
+              </div>
+              <h2 className="mt-1 text-2xl font-black">
+                Лучшие возможности
+              </h2>
             </div>
-          )}
+
+            <div className="text-xs text-gray-600">
+              {sport === "Все" ? "Все виды спорта" : sport}
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            {filteredMatches.map((match) => (
+              <button
+                key={`${match.home}-${match.away}`}
+                onClick={() => setSelected(match)}
+                className="group w-full rounded-2xl border border-white/10 bg-[#0a0f0c] p-5 text-left transition hover:border-emerald-400/40 hover:bg-[#0d1510]"
+              >
+                <div className="grid gap-5 md:grid-cols-[1fr_1fr_auto_auto] md:items-center">
+                  <div>
+                    <div className="mb-2 text-xs text-gray-500">
+                      {match.league} • {match.time}
+                    </div>
+
+                    <div className="text-lg font-black">
+                      {match.home}
+                    </div>
+
+                    <div className="text-lg font-black text-gray-400">
+                      {match.away}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="text-xs uppercase tracking-wider text-gray-600">
+                      Рекомендуемый рынок
+                    </div>
+
+                    <div className="mt-1 font-bold text-white">
+                      {match.market}
+                    </div>
+
+                    <div className="mt-1 text-sm text-gray-500">
+                      Коэффициент{" "}
+                      <span className="text-white">{match.odds}</span>
+                    </div>
+                  </div>
+
+                  <div className="text-center">
+                    <div className="text-xs uppercase tracking-wider text-gray-600">
+                      Edge
+                    </div>
+                    <div className="text-3xl font-black text-emerald-400">
+                      +{match.edge}%
+                    </div>
+                  </div>
+
+                  <div className="min-w-24 text-center">
+                    <div className="text-xs uppercase tracking-wider text-gray-600">
+                      Confidence
+                    </div>
+                    <div className="mt-1 font-black">
+                      {match.confidence}%
+                    </div>
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-10 rounded-2xl border border-white/10 bg-[#0a0f0c] p-6">
+          <div className="text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
+            Как работает Edge Hunter
+          </div>
+
+          <div className="mt-6 grid gap-6 md:grid-cols-4">
+            <Info
+              number="01"
+              title="Собираем данные"
+              text="Команды, форма, голы, линии и статистические показатели."
+            />
+            <Info
+              number="02"
+              title="Ищем отклонения"
+              text="Сравниваем модельную вероятность с текущим коэффициентом."
+            />
+            <Info
+              number="03"
+              title="Оцениваем Edge"
+              text="Фильтруем только наиболее интересные математические ситуации."
+            />
+            <Info
+              number="04"
+              title="Формируем сигнал"
+              text="Показываем рынок, коэффициент и уровень уверенности."
+            />
+          </div>
         </div>
       </section>
 
-      {/* MODAL */}
+      <footer className="border-t border-white/10 py-8 text-center text-xs text-gray-600">
+        EDGE HUNTER © 2026 • ANALYTICS • VALUE • DISCIPLINE
+      </footer>
+
       {selected && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-5 backdrop-blur-sm">
-          <div className="w-full max-w-2xl rounded-3xl border border-white/10 bg-[#0b0e0d] p-7 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-5">
+          <div className="w-full max-w-lg rounded-2xl border border-emerald-400/20 bg-[#0a0f0c] p-7 shadow-2xl">
             <div className="flex items-start justify-between">
               <div>
-                <div className="text-xs uppercase tracking-wider text-[#00ff85]">
-                  Edge Analysis
+                <div className="text-xs uppercase tracking-wider text-emerald-400">
+                  Match Analysis
                 </div>
-                <h3 className="mt-2 text-3xl font-black">
-                  {selected.home} vs {selected.away}
+                <h3 className="mt-2 text-2xl font-black">
+                  {selected.home} — {selected.away}
                 </h3>
               </div>
 
               <button
                 onClick={() => setSelected(null)}
-                className="rounded-xl border border-white/10 px-3 py-2 text-zinc-400 hover:bg-white/5"
+                className="rounded-lg border border-white/10 px-3 py-2 text-gray-400 hover:text-white"
               >
                 ✕
               </button>
             </div>
 
-            <div className="mt-7 grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl bg-black/30 p-4">
-                <div className="text-xs text-zinc-500">EDGE</div>
-                <div className="mt-2 text-3xl font-black text-[#00ff85]">
-                  {selected.edge}%
-                </div>
-              </div>
-
-              <div className="rounded-2xl bg-black/30 p-4">
-                <div className="text-xs text-zinc-500">ODDS</div>
-                <div className="mt-2 text-3xl font-black">
-                  {selected.odds.toFixed(2)}
-                </div>
-              </div>
-
-              <div className="rounded-2xl bg-black/30 p-4">
-                <div className="text-xs text-zinc-500">CONFIDENCE</div>
-                <div className="mt-2 text-3xl font-black">
-                  {selected.confidence}%
-                </div>
-              </div>
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <ModalStat label="Edge" value={`+${selected.edge}%`} />
+              <ModalStat
+                label="Confidence"
+                value={`${selected.confidence}%`}
+              />
+              <ModalStat label="Market" value={selected.market} />
+              <ModalStat
+                label="Odds"
+                value={selected.odds.toString()}
+              />
             </div>
 
-            <div className="mt-5 rounded-2xl border border-white/10 bg-black/20 p-5">
-              <div className="text-xs uppercase tracking-wider text-zinc-500">
-                Рекомендуемый рынок
-              </div>
-              <div className="mt-2 text-xl font-bold">
-                {selected.market}
-              </div>
+            <div className="mt-5 rounded-xl border border-white/10 bg-black/20 p-4 text-sm leading-6 text-gray-400">
+              Сигнал демонстрационный. Следующий этап — подключить реальные
+              данные матчей, статистику и автоматический расчёт Edge.
             </div>
 
             <button
               onClick={() => setSelected(null)}
-              className="mt-6 w-full rounded-xl bg-[#00ff85] py-3 font-bold text-black hover:brightness-110"
+              className="mt-5 w-full rounded-xl bg-emerald-400 py-3 font-black text-black hover:bg-emerald-300"
             >
-              ЗАКРЫТЬ АНАЛИЗ
+              ПОНЯТНО
             </button>
           </div>
         </div>
       )}
-
-      {/* FOOTER */}
-      <footer className="border-t border-white/10 py-7 text-center text-xs uppercase tracking-[0.2em] text-zinc-600">
-        EDGE HUNTER © 2026 · ANALYTICS · VALUE · DISCIPLINE
-      </footer>
     </main>
+  );
+}
+
+function Stat({ title, value }: { title: string; value: string | number }) {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-[#0a0f0c] p-5">
+      <div className="text-xs uppercase tracking-wider text-gray-600">
+        {title}
+      </div>
+      <div className="mt-2 text-2xl font-black">{value}</div>
+    </div>
+  );
+}
+
+function Info({
+  number,
+  title,
+  text,
+}: {
+  number: string;
+  title: string;
+  text: string;
+}) {
+  return (
+    <div>
+      <div className="text-sm font-black text-emerald-400">{number}</div>
+      <div className="mt-2 font-bold">{title}</div>
+      <p className="mt-2 text-sm leading-6 text-gray-500">{text}</p>
+    </div>
+  );
+}
+
+function ModalStat({
+  label,
+  value,
+}: {
+  label: string;
+  value: string;
+}) {
+  return (
+    <div className="rounded-xl border border-white/10 bg-[#111713] p-4">
+      <div className="text-xs text-gray-600">{label}</div>
+      <div className="mt-1 font-black text-white">{value}</div>
+    </div>
   );
 }
